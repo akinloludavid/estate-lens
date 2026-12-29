@@ -7,6 +7,7 @@ export class RequestError extends Error {
     super(message);
   }
 }
+
 export function guard(request: Request) {
   const internalUrl = new URL(request.url);
   const url = new URL(
@@ -19,6 +20,7 @@ export function guard(request: Request) {
   if (request.headers.get("sec-fetch-site") === "cross-site")
     throw new RequestError("Cross-site requests are not allowed.", 403);
 }
+
 export async function endpoint(request: Request, run: () => Promise<Response>) {
   try {
     guard(request);
@@ -40,6 +42,7 @@ export async function endpoint(request: Request, run: () => Promise<Response>) {
     );
   }
 }
+
 export async function json(request: Request) {
   if (Number(request.headers.get("content-length") || 0) > 100_000)
     throw new RequestError("Request is too large.", 413);
