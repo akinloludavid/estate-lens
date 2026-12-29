@@ -56,10 +56,10 @@ describe("validation", () => {
     ).not.toThrow();
     expect(() => validatePdf(new TextEncoder().encode("not a PDF"))).toThrow();
   });
-  it("blocks hosted and cross-origin requests by default", () => {
+  it("allows hosted requests and blocks cross-origin requests", () => {
     expect(() =>
       guard(new Request("https://example.com/api/workspace")),
-    ).toThrow();
+    ).not.toThrow();
     expect(() =>
       guard(
         new Request("http://localhost:3000/api/workspace", {

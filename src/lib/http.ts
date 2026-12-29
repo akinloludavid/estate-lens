@@ -12,12 +12,6 @@ export function guard(request: Request) {
   const url = new URL(
     `${internalUrl.protocol}//${request.headers.get("host") || internalUrl.host}`,
   );
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-  if (!local)
-    throw new RequestError(
-      "This temporary workspace is local-only. Open it on localhost.",
-      403,
-    );
   const expectedOrigin = process.env.POC_APP_ORIGIN || url.origin;
   const origin = request.headers.get("origin");
   if (origin && origin !== expectedOrigin)
