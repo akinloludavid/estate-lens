@@ -1,0 +1,268 @@
+{
+  "synthetic": true,
+  "coreFiles": [
+    "contract.pdf",
+    "co-001.pdf",
+    "co-002.pdf",
+    "co-003.pdf",
+    "co-pending.pdf",
+    "inv-001.pdf",
+    "inv-002.pdf",
+    "inv-003.pdf",
+    "inv-004.pdf"
+  ],
+  "expectedCore": {
+    "originalMinor": 245000000,
+    "approvedChangesMinor": 15000000,
+    "revisedMinor": 260000000,
+    "changeOrderInvoicesMinor": 18500000,
+    "unsupportedMinor": 3500000
+  },
+  "additionalCases": [
+    "inv-duplicate.pdf triggers possible duplicate and cumulative overbilling; review/remove duplicate before comparing core exposure",
+    "inv-missing-reference.pdf triggers missing contract reference"
+  ],
+  "documents": [
+    {
+      "name": "contract",
+      "type": "construction_contract",
+      "reference": "CON-001",
+      "amount": "2450000.00",
+      "sourceLines": [
+        "CONSTRUCTION CONTRACT",
+        "Contract reference: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Original contract amount: USD 2450000.00",
+        "Execution date: 2026-01-10",
+        "Commencement date: 2026-02-01",
+        "Completion date: 2027-02-01",
+        "Payment terms: Net 30 days. Retainage: 0%. Tax excluded.",
+        "Change orders require written approval by the owner before billing.",
+        "Insurance: Contractor must maintain liability insurance during construction.",
+        "Warranty: 12 months after practical completion.",
+        "Monthly progress report due on the last business day of each month."
+      ]
+    },
+    {
+      "name": "co-001",
+      "type": "change_order",
+      "reference": "CO-001",
+      "amount": "50000.00",
+      "sourceLines": [
+        "CHANGE ORDER",
+        "Change order reference: CO-001",
+        "Related contract: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Change amount: USD 50000.00",
+        "Approval status: approved",
+        "Approval date: 2026-03-01",
+        "Approving party: Synthetic Housing Partners",
+        "Description: Approved scope package 1.",
+        "Schedule impact: 0 days."
+      ]
+    },
+    {
+      "name": "co-002",
+      "type": "change_order",
+      "reference": "CO-002",
+      "amount": "60000.00",
+      "sourceLines": [
+        "CHANGE ORDER",
+        "Change order reference: CO-002",
+        "Related contract: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Change amount: USD 60000.00",
+        "Approval status: approved",
+        "Approval date: 2026-03-01",
+        "Approving party: Synthetic Housing Partners",
+        "Description: Approved scope package 2.",
+        "Schedule impact: 0 days."
+      ]
+    },
+    {
+      "name": "co-003",
+      "type": "change_order",
+      "reference": "CO-003",
+      "amount": "40000.00",
+      "sourceLines": [
+        "CHANGE ORDER",
+        "Change order reference: CO-003",
+        "Related contract: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Change amount: USD 40000.00",
+        "Approval status: approved",
+        "Approval date: 2026-03-01",
+        "Approving party: Synthetic Housing Partners",
+        "Description: Approved scope package 3.",
+        "Schedule impact: 0 days."
+      ]
+    },
+    {
+      "name": "co-pending",
+      "type": "change_order",
+      "reference": "CO-004",
+      "amount": "35000.00",
+      "sourceLines": [
+        "CHANGE ORDER",
+        "Change order reference: CO-004",
+        "Related contract: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Change amount: USD 35000.00",
+        "Approval status: pending",
+        "Description: Proposed landscape upgrade. Owner approval not yet received."
+      ]
+    },
+    {
+      "name": "inv-001",
+      "type": "contractor_invoice",
+      "reference": "INV-001",
+      "amount": "50000.00",
+      "sourceLines": [
+        "CONTRACTOR INVOICE",
+        "Invoice number: INV-001",
+        "Contract reference: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Invoice date: 2026-04-01",
+        "Due date: 2026-05-01",
+        "Payment terms: Net 30 days.",
+        "Line 1: Change order work CO-001; quantity 1; unit price USD 50000.00; total USD 50000.00",
+        "Subtotal: USD 50000.00",
+        "Tax: USD 0.00",
+        "Retainage: USD 0.00",
+        "Invoice total: USD 50000.00",
+        "Payment instructions: Synthetic demonstration. Do not remit payment."
+      ]
+    },
+    {
+      "name": "inv-002",
+      "type": "contractor_invoice",
+      "reference": "INV-002",
+      "amount": "60000.00",
+      "sourceLines": [
+        "CONTRACTOR INVOICE",
+        "Invoice number: INV-002",
+        "Contract reference: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Invoice date: 2026-04-01",
+        "Due date: 2026-05-01",
+        "Payment terms: Net 30 days.",
+        "Line 1: Change order work CO-002; quantity 1; unit price USD 60000.00; total USD 60000.00",
+        "Subtotal: USD 60000.00",
+        "Tax: USD 0.00",
+        "Retainage: USD 0.00",
+        "Invoice total: USD 60000.00",
+        "Payment instructions: Synthetic demonstration. Do not remit payment."
+      ]
+    },
+    {
+      "name": "inv-003",
+      "type": "contractor_invoice",
+      "reference": "INV-003",
+      "amount": "40000.00",
+      "sourceLines": [
+        "CONTRACTOR INVOICE",
+        "Invoice number: INV-003",
+        "Contract reference: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Invoice date: 2026-04-01",
+        "Due date: 2026-05-01",
+        "Payment terms: Net 30 days.",
+        "Line 1: Change order work CO-003; quantity 1; unit price USD 40000.00; total USD 40000.00",
+        "Subtotal: USD 40000.00",
+        "Tax: USD 0.00",
+        "Retainage: USD 0.00",
+        "Invoice total: USD 40000.00",
+        "Payment instructions: Synthetic demonstration. Do not remit payment."
+      ]
+    },
+    {
+      "name": "inv-004",
+      "type": "contractor_invoice",
+      "reference": "INV-004",
+      "amount": "35000.00",
+      "sourceLines": [
+        "CONTRACTOR INVOICE",
+        "Invoice number: INV-004",
+        "Contract reference: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Invoice date: 2026-04-01",
+        "Due date: 2026-05-01",
+        "Payment terms: Net 30 days.",
+        "Line 1: Change order work CO-004; quantity 1; unit price USD 35000.00; total USD 35000.00",
+        "Subtotal: USD 35000.00",
+        "Tax: USD 0.00",
+        "Retainage: USD 0.00",
+        "Invoice total: USD 35000.00",
+        "Payment instructions: Synthetic demonstration. Do not remit payment."
+      ]
+    },
+    {
+      "name": "inv-duplicate",
+      "type": "contractor_invoice",
+      "reference": "INV-001",
+      "amount": "50000.00",
+      "sourceLines": [
+        "CONTRACTOR INVOICE - DUPLICATE TEST",
+        "Invoice number: INV-001",
+        "Contract reference: CON-001",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Invoice date: 2026-04-01",
+        "Due date: 2026-05-01",
+        "Line 1: Change order work CO-001; quantity 1; total USD 50000.00",
+        "Subtotal: USD 50000.00",
+        "Tax: USD 0.00",
+        "Retainage: USD 0.00",
+        "Invoice total: USD 50000.00"
+      ]
+    },
+    {
+      "name": "inv-missing-reference",
+      "type": "contractor_invoice",
+      "reference": "INV-005",
+      "amount": "1000.00",
+      "sourceLines": [
+        "CONTRACTOR INVOICE - MISSING REFERENCE TEST",
+        "Invoice number: INV-005",
+        "Project: Oakwood Housing Development",
+        "Contractor: Oakwood Construction LLC",
+        "Owner: Synthetic Housing Partners",
+        "Currency: USD",
+        "Invoice date: 2026-04-02",
+        "Line 1: Original scope work; quantity 1; total USD 1000.00",
+        "Tax: USD 0.00",
+        "Retainage: USD 0.00",
+        "Invoice total: USD 1000.00"
+      ]
+    }
+  ]
+}

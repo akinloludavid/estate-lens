@@ -1,0 +1,10 @@
+node_modules
+.next
+data
+public
+pnpm-lock.yaml
+SPEC.md
+AGENTS.md
+START_PROMPT.md
+test-results
+.next-e2e

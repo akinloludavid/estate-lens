@@ -1,0 +1,22 @@
+import type { NextConfig } from "next";
+const config: NextConfig = {
+  distDir: process.env.ESTATELENS_E2E === "true" ? ".next-e2e" : ".next",
+  outputFileTracingExcludes: {
+    "/*": ["./data/**/*", "./.next-e2e/**/*", "./.env*"],
+  },
+  devIndicators: false,
+  serverExternalPackages: ["unpdf"],
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ];
+  },
+};
+export default config;
